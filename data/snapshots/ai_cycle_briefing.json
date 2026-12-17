@@ -1,0 +1,18 @@
+{
+  "generatedAtUTC": "2026-12-17T15:29:42Z",
+  "engine": "deterministic-rule-engine",
+  "modelUsed": null,
+  "stage": 2,
+  "headline": "阶段二：资产负债表挤兑、矿工抛储与负反馈加速期：现价 $45,277 深度倒挂全网总成本 $56,702 (1.25x)，Hashprice 压至 $21.28/PH/天",
+  "bullets": [
+    "【成本底伪命题验证】按当前协议难度 134.68 T 测算，全网估算总生产成本约 $56,702/BTC（成本/市价比 1.25x），16 J/TH 主流机队在 $0.05/kWh 工业电价下的静态电费线为 $40,848；但随着难度较峰值 155.97 T 已回撤 -13.7%（连续 414 天未创新高），该电费线已较难度峰值期自动下移。",
+    "【关机击穿截面】当前实时 Hashprice 为 $21.28/PH/天，在 $0.05/kWh 基准电价下，S19j Pro (29.5 J/TH)、S19 XP (21.5 J/TH) 均已击穿现金电费盈亏平衡线；仅锁定 $0.035/kWh 低价 PPA 的高效机队（L1 电费约 $28,593）及 <10 J/TH 水冷新旗舰（L1 电费约 $15,905）维持正毛利。",
+    "【负反馈下一观测锚点】Puell Multiple 当前为 0.634（<0.60 为历史全行业现金流断裂区），本轮难度周期进度 38.8%（预计下次调幅 +1.91%）。若全网难度进一步出清 25%，16 J/TH 低电价机队边际电费支撑将自动坍塌至 $21,445 附近。"
+  ],
+  "watchMetrics": {
+    "nextDifficultyEstPct": 1.91,
+    "nextRetargetDate": "2026-12-26",
+    "simulated25PctFlushL1FloorUSD": 21445.0,
+    "simulated40PctFlushHydroFloorUSD": 9543.0
+  }
+}

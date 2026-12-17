@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bitcoin Research Terminal · 挖矿拥挤度与动态成本负反馈看板</title>
+    <meta
+      name="description"
+      content="基于李嘉图地租与链上第一性原理构建的比特币挖矿拥挤度、全网算力、协议难度、Hashprice、仿剑桥CBECI电力消耗指数与熊市动态成本下移压力测试研究终端。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="terminal-shell">
+      <header class="terminal-header" id="top-header">
+        <div class="brand-block">
+          <div class="brand-mark" aria-hidden="true">₿</div>
+          <div class="brand-copy">
+            <h1>Bitcoin Macro &amp; On-Chain Bearish Research Terminal</h1>
+            <p class="brand-subtitle">
+              价格决定成本（李嘉图地租）· 挖矿拥挤度退潮、难度负反馈与 AI 电力虹吸实证跟踪系统
+            </p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="live-status-box" id="live-feed-status" title="链上快照与实时盘口同步状态">
+            <span class="status-dot" id="live-status-dot"></span>
+            <span id="live-status-text">正在加载链上历史快照...</span>
+          </div>
+          <button
+            type="button"
+            class="btn-control"
+            id="btn-refresh-live"
+            title="立即从 mempool.space 与 Coinbase 刷新实时盘口"
+          >
+            刷新实时盘口
+          </button>
+          <button
+            type="button"
+            class="btn-control"
+            id="btn-theme-toggle"
+            aria-label="切换深色与浅色主题"
+          >
+            浅色模式
+          </button>
+        </div>
+      </header>
+
+      <nav class="dashboard-nav" id="nav-dashboard-tabs" aria-label="多看板切换导航"></nav>
+
+      <main class="terminal-main" id="app-root">
+        <div class="loading-state" id="initial-loader">
+          <div class="loader-bar"></div>
+          <p>正在加载 2017–2026 全周期链上算力、难度与动态成本时间序列...</p>
+        </div>
+      </main>
+
+      <footer class="terminal-footer">
+        <div class="footer-meta">
+          <span>仓库：<strong>yannzeng/bitcoin-dashboard</strong> · GitHub Actions 定时 ETL + 浏览器实时 CORS 叠加</span>
+          <span>免责声明：本终端所有成本模型与周期阶段推演仅供链上微观经济学研究，不构成任何投资或交易建议。</span>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 标准化指标方法论、统计局限与权威外部入口抽屉 -->
+    <div class="drawer-backdrop" id="methodology-backdrop" hidden>
+      <aside
+        class="methodology-drawer"
+        id="methodology-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="drawer-title"
+      >
+        <div class="drawer-header">
+          <div>
+            <span class="drawer-kicker" id="drawer-dimension">指标方法论说明书</span>
+            <h2 id="drawer-title">指标名称</h2>
+          </div>
+          <button type="button" class="btn-icon-close" id="btn-close-drawer" aria-label="关闭指标说明">
+            ✕
+          </button>
+        </div>
+        <div class="drawer-body" id="drawer-body"></div>
+      </aside>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

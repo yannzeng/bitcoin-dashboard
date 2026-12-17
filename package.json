@@ -1,0 +1,22 @@
+{
+  "name": "bitcoin-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "sync-data": "python3 -c \"import pathlib, shutil; out=pathlib.Path('public/data'); out.mkdir(parents=True,exist_ok=True); [shutil.copy2(f, out/f.name) for d in ('data/catalog','data/snapshots') for f in pathlib.Path(d).glob('*.json')]\"",
+    "etl": "python3 scripts/fetch_mining_data.py && python3 scripts/generate_ai_briefing.py && python3 scripts/validate_schema.py",
+    "validate-data": "python3 scripts/validate_schema.py",
+    "predev": "npm run sync-data",
+    "dev": "vite",
+    "prebuild": "npm run sync-data",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  },
+  "dependencies": {
+    "echarts": "^6.0.0"
+  }
+}

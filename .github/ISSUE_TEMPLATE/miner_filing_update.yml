@@ -1,0 +1,32 @@
+name: 更新上市矿企季报成本与 AI/HPC 转产台账 (@copilot)
+description: 粘贴美股矿企 (MARA/RIOT/CLSK/IREN/CIFR/CORZ等) 最新 10-Q/10-K 或月报摘要，指派 @copilot 自动更新 public_miners.json 并提 PR
+title: "[Miner Ledger] 更新矿企财报/AI转产数据: "
+labels: ["data-update", "miner-filings"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Copilot Pro+ 半自动维护说明**：填写下方矿企代码与财报/公告原文（或 SEC 链接摘要），提交 Issue 后在右侧 **Assignees** 指派给 **`@copilot`**，云端代理将自动依照 `.github/prompts/parse-miner-filing.prompt.md` 更新 `data/catalog/public_miners.json`、运行 Schema 校验并发起 PR。
+  - type: input
+    id: ticker
+    attributes:
+      label: 矿企股票代码 (Ticker)
+      description: 例如 MARA, CLSK, RIOT, IREN, CIFR, CORZ, WULF, BTDR, HIVE, HUT
+      placeholder: "CLSK"
+    validations:
+      required: true
+  - type: input
+    id: period
+    attributes:
+      label: 财报季度或月度公告期间
+      placeholder: "2026 Q4 Form 10-K / 2027-01 Monthly Update"
+    validations:
+      required: true
+  - type: textarea
+    id: raw_content
+    attributes:
+      label: 财报关键数据摘要、新闻稿正文或链接
+      description: 请粘贴产量 (BTC)、算力 (EH/s)、能效 (W/TH)、电费/SG&A/利息/折旧、BTC 出售情况或新增 AI/HPC 兆瓦 (MW) 合同内容
+      placeholder: "粘贴财报附注或公告数据..."
+    validations:
+      required: true

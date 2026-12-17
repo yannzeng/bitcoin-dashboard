@@ -1,0 +1,74 @@
+name: Update On-Chain Data & Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    # Runs every 6 hours (00:15, 06:15, 12:15, 18:15 UTC) — 100% free on public repos
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  models: read
+
+concurrency:
+  group: 'pages-deploy'
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Fetch latest Bitcoin on-chain & market metrics
+        run: |
+          python3 scripts/fetch_mining_data.py || echo "::warning::Live upstream fetch transient error; falling back to repository seed snapshot."
+
+      - name: Generate Bearish Cycle Diagnosis (GitHub Models + Deterministic Engine)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ENABLE_GITHUB_MODELS: 'true'
+          GITHUB_MODEL_ID: 'openai/gpt-4.1-mini'
+        run: |
+          python3 scripts/generate_ai_briefing.py
+
+      - name: Validate data schemas & Ricardian cost formulas
+        run: |
+          python3 scripts/validate_schema.py
+
+      - name: Install dependencies & build static bundle
+        run: |
+          npm ci
+          npm run build
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

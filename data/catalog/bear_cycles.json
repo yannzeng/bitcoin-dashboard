@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "1.0.0",
+  "lastUpdated": "2026-12-17",
+  "stages": [
+    {
+      "stage": 1,
+      "code": "COST_INVERSION",
+      "title": "阶段一：成本倒挂与伪支撑击穿期",
+      "shortTitle": "① 成本倒挂击穿",
+      "signals": "BTC 现价跌破全网总成本线（Cost/Price > 1.15）与上市矿企 L2 现金成本（~$7.5万），触及平均电费线；Hashprice 跌破 $30/PH/天",
+      "implication": "“7万–8万美元全网成本铁底”叙事率先破产，>20 J/TH 中生代矿机在无补贴工业电价下全面转亏，但受 PPA 照付不议刚性约束，算力初期仅温和回落"
+    },
+    {
+      "stage": 2,
+      "code": "TREASURY_RUN",
+      "title": "阶段二：资产负债表挤兑与矿工抛储助跌期",
+      "shortTitle": "② 抛储挤兑助跌",
+      "signals": "Hashprice 压制在 $20–$26/PH/天以下；Puell Multiple 逼近或跌破 0.60；Hash Ribbons (30D < 60D) 死叉；高杠杆矿企信贷 LTV 告警并抛售历史库存 BTC",
+      "implication": "【看空兑现核心期】矿工收入以暴跌 BTC 计价而电费与百亿债务以刚性美元计价，被迫 100% 卖新币并清算库存（顺周期砸盘），4万–5万主流电费线在流动性踩踏中被顺势击穿"
+    },
+    {
+      "stage": 3,
+      "code": "PHYSICAL_FLUSH",
+      "title": "阶段三：物理算力实质出清与成本中枢下移期",
+      "shortTitle": "③ 难度坍塌成本下移",
+      "signals": "挖矿难度连续 3–5 周期负调或累计较峰值回撤 20%–35%+；推算耗电功率 (GW) 较算力出现更陡峭下台阶；二手 ASIC 趴在 ~$1/TH；到期矿场永久改造为 AI/HPC 机房",
+      "implication": "李嘉图地租负反馈完全展开：难度 D 下调 + 机队能效提纯 (<15 J/TH) + 低电价集中三大乘数共振，幸存矿工 L1 边际电费成本动态下移至 $1.4万–$2.5万新中枢"
+    },
+    {
+      "stage": 4,
+      "code": "EQUILIBRIUM_REBUILD",
+      "title": "阶段四：出清尾声与新周期均衡筑底期（空头止盈观察）",
+      "shortTitle": "④ 卖盘枯竭新均衡",
+      "signals": "上市矿企可售库存基本见底；大幅下调难度后超高效矿机 (<12 J/TH) 在低币价下恢复正向现金毛利；Hash Ribbons 30D 均线重新金叉上穿 60D 均线",
+      "implication": "矿工端被动去杠杆抛压衰竭，低拥挤度与低币价达成新稳态均衡，空头需警惕边际卖盘枯竭后的右侧反转风险"
+    }
+  ],
+  "historicalEvents": [
+    {
+      "date": "2018-11-15",
+      "label": "2018Q4 S9矿工踩踏投降",
+      "category": "capitulation",
+      "priceDrawdownPct": -84.2,
+      "difficultyDrawdownPct": -28.0,
+      "summary": "市场曾视 $6,000 为矿工铁底，击穿后占全网80%的蚂蚁S9大规模拔电，难度累跌28%，成本底随之下移至 $3,100 区间"
+    },
+    {
+      "date": "2020-05-11",
+      "label": "第三次减半 (6.25 BTC)",
+      "category": "halving",
+      "priceDrawdownPct": null,
+      "difficultyDrawdownPct": -15.0,
+      "summary": "区块补贴由 12.5 BTC 减半至 6.25 BTC，老旧 16nm 机型阶段性出清"
+    },
+    {
+      "date": "2021-07-03",
+      "label": "中国清退挖矿 (难度单次暴跌 -27.94%)",
+      "category": "shock",
+      "priceDrawdownPct": -53.0,
+      "difficultyDrawdownPct": -45.3,
+      "summary": "外生自然实验：全网算力骤降近半，7月3日创史上最大单次难度跌幅 -27.94%，海外幸存矿工单币生产成本瞬间腰斩"
+    },
+    {
+      "date": "2022-07-21",
+      "label": "2022 熊市信贷爆雷与算力棘轮悖论",
+      "category": "capitulation",
+      "priceDrawdownPct": -77.4,
+      "difficultyDrawdownPct": -9.2,
+      "summary": "币价跌77%、Core Scientific破产，但牛市预售S19交付顶替S9形成“算力棘轮”：全年算力微涨而真实耗电功率收缩17%"
+    },
+    {
+      "date": "2024-04-20",
+      "label": "第四次减半 (3.125 BTC)",
+      "category": "halving",
+      "priceDrawdownPct": null,
+      "difficultyDrawdownPct": -5.6,
+      "summary": "日均固定新币供给降至约 450 BTC，链上手续费占比长期不足 1%，矿工完全暴露于币价与难度双向挤压"
+    },
+    {
+      "date": "2025-10-29",
+      "label": "本轮算力与难度历史峰值 (155.97 T)",
+      "category": "peak",
+      "priceDrawdownPct": 0,
+      "difficultyDrawdownPct": 0,
+      "summary": "BTC 创约 $124,500 高点后见顶，全网算力峰值达 1,160 EH/s、难度达 155.97 T，将全网平均生产成本推高至 $85,000+"
+    },
+    {
+      "date": "2026-02-09",
+      "label": "2026首轮剧烈拔电 (难度 -11%)",
+      "category": "capitulation",
+      "priceDrawdownPct": -42.0,
+      "difficultyDrawdownPct": -11.0,
+      "summary": "创 2021 年中国禁令以来最大单次难度跌幅，上市矿企签署超700亿美元 AI/HPC 合同加速分流电力"
+    },
+    {
+      "date": "2026-06-14",
+      "label": "2026夏季二次出清 (难度 -10.09%)",
+      "category": "capitulation",
+      "priceDrawdownPct": -48.5,
+      "difficultyDrawdownPct": -10.09,
+      "summary": "14家上市矿企年内抛售近半数 BTC 储备，MARA 修改年报政策允许清仓 53,822 枚 BTC"
+    },
+    {
+      "date": "2026-12-12",
+      "label": "2026年末加速去拥挤 (难度 -7.18% 至 134.68 T)",
+      "category": "capitulation",
+      "priceDrawdownPct": -63.4,
+      "difficultyDrawdownPct": -13.65,
+      "summary": "BTC 跌破 $50,000 下探 $45,000 区间，触发高度 979,776 难度下调 -7.18%，Hashprice 跌至 ~$21/PH/天"
+    }
+  ]
+}
